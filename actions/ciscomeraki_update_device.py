@@ -51,7 +51,7 @@ class UpdateDevice(BaseAction):
 
         # Make REST call
         ret_val, response = self._connector._utils._make_rest_call(
-            endpoint=consts.UPDATE_DEVICE.format(network_id=network_id, serial=serial),
+            endpoint=consts.UPDATE_DEVICE.format(network_id=self._quote_path_segment(network_id), serial=self._quote_path_segment(serial)),
             action_result=self._action_result,
             method="put",
             json=update_data,

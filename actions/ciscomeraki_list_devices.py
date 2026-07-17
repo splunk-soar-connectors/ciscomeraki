@@ -37,7 +37,9 @@ class ListDevices(BaseAction):
 
         # Make REST call
         ret_val, response = self._connector._utils._make_rest_call(
-            endpoint=consts.LIST_DEVICES.format(network_id=network_id), action_result=self._action_result, method="get"
+            endpoint=consts.LIST_DEVICES.format(network_id=self._quote_path_segment(network_id)),
+            action_result=self._action_result,
+            method="get",
         )
 
         if phantom.is_fail(ret_val):

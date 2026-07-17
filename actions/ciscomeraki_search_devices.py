@@ -62,7 +62,7 @@ class SearchDevices(BaseAction):
         try:
             # Make REST call
             ret_val, response = self._connector._utils._make_rest_call(
-                consts.SEARCH_DEVICES.format(organization_id=self._param["organization_id"]),
+                consts.SEARCH_DEVICES.format(organization_id=self._quote_path_segment(self._param["organization_id"])),
                 method="get",
                 action_result=self._action_result,
                 params=params,

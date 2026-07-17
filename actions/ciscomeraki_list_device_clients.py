@@ -53,7 +53,10 @@ class ListDeviceClients(BaseAction):
 
         # Make REST call
         ret_val, response = self._connector._utils._make_rest_call(
-            endpoint=consts.LIST_DEVICE_CLIENTS.format(serial=serial), action_result=self._action_result, method="get", params=params
+            endpoint=consts.LIST_DEVICE_CLIENTS.format(serial=self._quote_path_segment(serial)),
+            action_result=self._action_result,
+            method="get",
+            params=params,
         )
 
         if phantom.is_fail(ret_val):

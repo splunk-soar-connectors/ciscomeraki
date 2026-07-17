@@ -13,6 +13,8 @@
 # either express or implied. See the License for the specific language governing permissions
 # and limitations under the License.
 
+from urllib.parse import quote
+
 from phantom.action_result import ActionResult
 
 
@@ -28,3 +30,8 @@ class BaseAction:
         self._connector = connector
         self._action_result = connector.add_action_result(ActionResult(dict(param)))
         self._param = param
+
+    @staticmethod
+    def _quote_path_segment(value):
+        """Encode an opaque caller-supplied value as one URL path segment."""
+        return quote(str(value), safe="")

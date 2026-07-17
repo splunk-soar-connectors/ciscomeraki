@@ -41,7 +41,7 @@ class ListAdaptivePolicies(BaseAction):
 
         # Make REST call
         ret_val, response = self._connector._utils._make_rest_call(
-            consts.LIST_ADAPTIVE_POLICIES.format(organization_id=organization_id),
+            consts.LIST_ADAPTIVE_POLICIES.format(organization_id=self._quote_path_segment(organization_id)),
             self._action_result,
             "get",
         )

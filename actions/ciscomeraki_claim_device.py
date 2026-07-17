@@ -52,7 +52,7 @@ class ClaimDevice(BaseAction):
 
         # Make REST call
         ret_val, response = self._connector._utils._make_rest_call(
-            endpoint=consts.CLAIM_DEVICES.format(organization_id=organization_id),
+            endpoint=consts.CLAIM_DEVICES.format(organization_id=self._quote_path_segment(organization_id)),
             action_result=self._action_result,
             method="post",
             json={"serials": serials},

@@ -52,7 +52,7 @@ class ListOrgInventoryDevices(BaseAction):
         # Use paginator to get all inventory devices with max limit of 1000 per page
         ret_val, response = self._connector._utils._paginator(
             action_result=self._action_result,
-            endpoint=consts.ORG_INVENTORY_DEVICES.format(organization_id=organization_id),
+            endpoint=consts.ORG_INVENTORY_DEVICES.format(organization_id=self._quote_path_segment(organization_id)),
             limit=1000,  # Meraki API's maximum limit
         )
 
