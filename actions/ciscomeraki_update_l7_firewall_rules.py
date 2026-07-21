@@ -98,7 +98,7 @@ class UpdateL7FirewallRules(BaseAction):
 
         # Make REST call
         ret_val, response = self._connector._utils._make_rest_call(
-            endpoint=consts.UPDATE_L7_FIREWALL_RULES.format(network_id=network_id),
+            endpoint=consts.UPDATE_L7_FIREWALL_RULES.format(network_id=self._quote_path_segment(network_id)),
             action_result=self._action_result,
             method="put",
             json={"rules": rules},
