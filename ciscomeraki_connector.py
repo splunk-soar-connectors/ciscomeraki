@@ -17,7 +17,7 @@ from importlib import import_module
 import phantom.app as phantom
 from phantom.base_connector import BaseConnector
 
-from actions import BaseAction
+from actions import BaseAction, InvalidMerakiPathIdentifier
 from ciscomeraki_auth import CiscoMerakiAuth
 from ciscomeraki_utils import CiscoMerakiUtils
 
@@ -63,7 +63,10 @@ class CiscoMerakiConnector(BaseConnector):
         for action_class in base_action_sub_classes:
             if action_class.__module__ == action_name:
                 action = action_class(self, param)
-                return action.execute()
+                try:
+                    return action.execute()
+                except InvalidMerakiPathIdentifier as exc:
+                    return action.set_invalid_identifier_status(exc)
 
         self.debug_print("Action not implemented")
         return phantom.APP_ERROR
