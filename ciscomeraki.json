@@ -15,7 +15,7 @@
     "utctime_updated": "2026-07-21T15:57:55.499622Z",
     "package_name": "phantom_ciscomeraki",
     "main_module": "ciscomeraki_connector.py",
-    "min_phantom_version": "5.2.0",
+    "min_phantom_version": "6.3.0",
     "logo": "logo_ciscomeraki.svg",
     "logo_dark": "logo_ciscomeraki_dark.svg",
     "python_version": "3.9, 3.13",
@@ -1503,6 +1503,10 @@
                 {
                     "data_path": "summary.total_rules_updated",
                     "data_type": "numeric"
+                },
+                {
+                    "data_path": "action_result.parameter.expected_rules",
+                    "data_type": "string"
                 }
             ],
             "versions": "EQ(*)"
@@ -1731,6 +1735,10 @@
                 {
                     "data_path": "summary.total_rules_updated",
                     "data_type": "numeric"
+                },
+                {
+                    "data_path": "action_result.parameter.expected_rules",
+                    "data_type": "string"
                 }
             ],
             "versions": "EQ(*)"

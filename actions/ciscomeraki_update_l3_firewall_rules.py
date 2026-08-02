@@ -29,7 +29,9 @@ class UpdateL3FirewallRules(BaseAction):
 
     def _validate_ip_cidr(self, ip_cidr):
         """Validate IP CIDR notation."""
-        hostname_pattern = re.compile(r"^(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
+        hostname_pattern = re.compile(
+            r"^(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$"
+        )
         for value in str(ip_cidr).split(","):
             value = value.strip()
             if value.lower() == "any":

@@ -391,6 +391,7 @@ PARAMETER | REQUIRED | DESCRIPTION | TYPE | CONTAINS
 --------- | -------- | ----------- | ---- | --------
 **network_id** | required | Network ID | string | `network id` |
 **rules** | required | Firewall rules in JSON format | string | |
+**expected_rules** | required | Exact firewall rule list returned by the preceding list action; the update fails if the current list has changed | string | |
 
 #### Action Output
 
@@ -460,6 +461,7 @@ PARAMETER | REQUIRED | DESCRIPTION | TYPE | CONTAINS
 --------- | -------- | ----------- | ---- | --------
 **network_id** | required | Network ID | string | `network id` |
 **rules** | required | Firewall rules in JSON format | string | |
+**expected_rules** | required | Exact firewall rule list returned by the preceding list action; the update fails if the current list has changed | string | |
 
 #### Action Output
 
