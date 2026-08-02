@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 1.0.2 <br>
 Product Vendor: Cisco <br>
 Product Name: Meraki <br>
-Minimum Product Version: 5.2.0
+Minimum Product Version: 6.3.0
 
 This app integrates with Cisco Meraki to provide management and monitoring capabilities for Meraki networks and devices
 
@@ -415,6 +415,7 @@ action_result.message | string | | Successfully updated item |
 summary.total_objects | numeric | | 1 |
 summary.total_objects_successful | numeric | | 1 |
 summary.total_rules_updated | numeric | | |
+action_result.parameter.expected_rules | string | | |
 
 ## action: 'list l7 firewall rules'
 
@@ -480,6 +481,7 @@ action_result.message | string | | Successfully updated item |
 summary.total_objects | numeric | | 1 |
 summary.total_objects_successful | numeric | | 1 |
 summary.total_rules_updated | numeric | | |
+action_result.parameter.expected_rules | string | | |
 
 ## action: 'list adaptive policies'
 
