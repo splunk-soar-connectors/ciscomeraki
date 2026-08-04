@@ -16,6 +16,7 @@
 
 import ipaddress
 import json
+import re
 
 import phantom.app as phantom
 
@@ -28,14 +29,24 @@ class UpdateL3FirewallRules(BaseAction):
 
     def _validate_ip_cidr(self, ip_cidr):
         """Validate IP CIDR notation."""
-        try:
-            ipaddress.ip_network(ip_cidr)
-            return True
-        except ValueError:
-            return False
+        hostname_pattern = re.compile(
+            r"^(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)*[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$"
+        )
+        for value in str(ip_cidr).split(","):
+            value = value.strip()
+            if value.lower() == "any":
+                continue
+            try:
+                ipaddress.ip_network(value)
+            except ValueError:
+                if not hostname_pattern.fullmatch(value):
+                    return False
+        return True
 
     def _validate_port(self, port):
         """Validate port number or range."""
+        if str(port).lower() == "any":
+            return True
         try:
             if "-" in str(port):
                 start, end = map(int, str(port).split("-"))
@@ -86,20 +97,27 @@ class UpdateL3FirewallRules(BaseAction):
         # Validate required parameters
         network_id = self._param.get("network_id")
         rules = self._param.get("rules")
+        expected_rules = self._param.get("expected_rules")
 
         if not network_id:
             return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="network_id"))
 
         if not rules:
             return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="rules"))
+        if expected_rules is None:
+            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="expected_rules"))
 
         # Parse rules if provided as string
         try:
             if isinstance(rules, str):
                 rules = json.loads(rules)
+            if isinstance(expected_rules, str):
+                expected_rules = json.loads(expected_rules)
 
             if not isinstance(rules, list):
                 return self._action_result.set_status(phantom.APP_ERROR, "Rules must be a list of rule objects")
+            if not isinstance(expected_rules, list):
+                return self._action_result.set_status(phantom.APP_ERROR, "Expected rules must be a list of rule objects")
 
             # Validate each rule
             for rule in rules:
@@ -110,9 +128,22 @@ class UpdateL3FirewallRules(BaseAction):
         except json.JSONDecodeError:
             return self._action_result.set_status(phantom.APP_ERROR, "Invalid JSON in rules parameter")
 
-        # Make REST call
+        endpoint = consts.UPDATE_L3_FIREWALL_RULES.format(network_id=self._quote_path_segment(network_id))
+        ret_val, current_response = self._connector._utils._make_rest_call(
+            endpoint=endpoint,
+            action_result=self._action_result,
+            method="get",
+        )
+        if phantom.is_fail(ret_val):
+            return self._action_result.get_status()
+        if current_response.get("rules") != expected_rules:
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                "Firewall rules changed after the caller read them; list the rules again and retry the update",
+            )
+
         ret_val, response = self._connector._utils._make_rest_call(
-            endpoint=consts.UPDATE_L3_FIREWALL_RULES.format(network_id=self._quote_path_segment(network_id)),
+            endpoint=endpoint,
             action_result=self._action_result,
             method="put",
             json={"rules": rules},
@@ -120,6 +151,16 @@ class UpdateL3FirewallRules(BaseAction):
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
+
+        ret_val, verified_response = self._connector._utils._make_rest_call(
+            endpoint=endpoint,
+            action_result=self._action_result,
+            method="get",
+        )
+        if phantom.is_fail(ret_val):
+            return self._action_result.get_status()
+        if verified_response.get("rules") != rules:
+            return self._action_result.set_status(phantom.APP_ERROR, "Firewall rule verification failed after the update")
 
         # Process response
         self._action_result.add_data({"rules_updated": True, "rules": response})
