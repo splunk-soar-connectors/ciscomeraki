@@ -243,7 +243,7 @@ PARAMETER | REQUIRED | DESCRIPTION | TYPE | CONTAINS
 **serial** | required | Device serial number | string | |
 **name** | optional | Name to assign to the device | string | |
 **tags** | optional | Tags to assign to the device (comma-separated allowed) | string | |
-**mac** | optional | MAC address to assign to the device | string | |
+**mac** | optional | Optional current MAC address to verify before updating the device | string | |
 
 #### Action Output
 
@@ -619,6 +619,7 @@ action_result.parameter.organization_id | string | `organization id` | 123456789
 action_result.data.\*.description | string | | |
 action_result.data.\*.id | string | | |
 action_result.data.\*.name | string | | |
+action_result.data.\*.enabledNetworks.\* | string | `network id` | |
 action_result.summary.total_settings | numeric | | 1 |
 action_result.message | string | | Total adaptive policy settings: 5 |
 summary.total_objects | numeric | | 1 |

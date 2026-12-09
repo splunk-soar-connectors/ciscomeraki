@@ -815,7 +815,7 @@
                     "order": 3
                 },
                 "mac": {
-                    "description": "MAC address to assign to the device",
+                    "description": "Optional current MAC address to verify before updating the device",
                     "data_type": "string",
                     "order": 4
                 }
@@ -2267,6 +2267,13 @@
                     "data_type": "string",
                     "column_name": "Name",
                     "column_order": 1
+                },
+                {
+                    "data_path": "action_result.data.*.enabledNetworks.*",
+                    "data_type": "string",
+                    "contains": [
+                        "network id"
+                    ]
                 },
                 {
                     "data_path": "action_result.summary.total_settings",

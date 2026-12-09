@@ -46,10 +46,11 @@ class ListL7FirewallRules(BaseAction):
             return self._action_result.get_status()
 
         # Process response
-        for rule in response.get("rules", []):
+        rules = response.get("rules", [])
+        for rule in rules:
             self._action_result.add_data(rule)
 
-        summary = {"total_rules": len(response)}
+        summary = {"total_rules": len(rules)}
         self._action_result.update_summary(summary)
 
         return self._action_result.set_status(

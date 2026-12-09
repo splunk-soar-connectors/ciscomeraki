@@ -51,9 +51,10 @@ class ListAdaptivePolicySettings(BaseAction):
 
         # Process response
         try:
-            for setting in response:
+            settings = [response] if isinstance(response, dict) else response
+            for setting in settings:
                 self._action_result.add_data(setting)
-            summary = {"total_settings": len(response)}
+            summary = {"total_settings": len(settings)}
             self._action_result.update_summary(summary)
             return self._action_result.set_status(
                 phantom.APP_SUCCESS,
