@@ -41,10 +41,11 @@ class RemoveDevice(BaseAction):
             return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="serial"))
 
         # Make REST call
-        ret_val, response = self._connector._utils._make_rest_call(
-            endpoint=consts.REMOVE_DEVICE.format(network_id=self._quote_path_segment(network_id), serial=self._quote_path_segment(serial)),
+        ret_val, _ = self._connector._utils._make_rest_call(
+            endpoint=consts.REMOVE_DEVICE.format(network_id=self._quote_path_segment(network_id)),
             action_result=self._action_result,
-            method="delete",
+            method="post",
+            json={"serial": serial},
         )
 
         if phantom.is_fail(ret_val):

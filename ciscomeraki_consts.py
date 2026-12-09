@@ -44,8 +44,8 @@ CLAIM_DEVICES = "/organizations/{organization_id}/inventory/devices/claim"
 # Device endpoints
 SEARCH_DEVICES = "/organizations/{organization_id}/devices"
 LIST_DEVICES = "/networks/{network_id}/devices"
-UPDATE_DEVICE = "/networks/{network_id}/devices/{serial}"
-REMOVE_DEVICE = "/networks/{network_id}/devices/{serial}"
+UPDATE_DEVICE = "/devices/{serial}"
+REMOVE_DEVICE = "/networks/{network_id}/devices/remove"
 LIST_DEVICE_CLIENTS = "/devices/{serial}/clients"
 
 # Adaptive Policy endpoints
