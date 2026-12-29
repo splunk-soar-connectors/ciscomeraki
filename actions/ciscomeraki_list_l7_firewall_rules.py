@@ -33,11 +33,15 @@ class ListL7FirewallRules(BaseAction):
         # Validate required parameters
         network_id = self._param.get("network_id")
         if not network_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="network_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="network_id")
+            )
 
         # Make REST call
         ret_val, response = self._connector._utils._make_rest_call(
-            endpoint=consts.LIST_L7_FIREWALL_RULES.format(network_id=self._quote_path_segment(network_id)),
+            endpoint=consts.LIST_L7_FIREWALL_RULES.format(
+                network_id=self._quote_path_segment(network_id)
+            ),
             action_result=self._action_result,
             method="get",
         )
@@ -56,6 +60,11 @@ class ListL7FirewallRules(BaseAction):
         return self._action_result.set_status(
             phantom.APP_SUCCESS,
             consts.ACTION_SUCCESS_RESPONSE.format(
-                action=" ".join([i.capitalize() if idx > 0 else i for idx, i in enumerate(self._connector.get_action_identifier().split("_"))])
+                action=" ".join(
+                    [
+                        i.capitalize() if idx > 0 else i
+                        for idx, i in enumerate(self._connector.get_action_identifier().split("_"))
+                    ]
+                )
             ),
         )

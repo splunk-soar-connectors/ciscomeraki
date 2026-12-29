@@ -75,12 +75,18 @@ class UpdateL7FirewallRules(BaseAction):
         expected_rules = self._param.get("expected_rules")
 
         if not network_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="network_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="network_id")
+            )
 
         if not rules:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="rules"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="rules")
+            )
         if expected_rules is None:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="expected_rules"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="expected_rules")
+            )
 
         # Parse rules if provided as string
         try:
@@ -90,20 +96,30 @@ class UpdateL7FirewallRules(BaseAction):
                 expected_rules = json.loads(expected_rules)
 
             if not isinstance(rules, list):
-                return self._action_result.set_status(phantom.APP_ERROR, "Rules must be a list of rule objects")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, "Rules must be a list of rule objects"
+                )
             if not isinstance(expected_rules, list):
-                return self._action_result.set_status(phantom.APP_ERROR, "Expected rules must be a list of rule objects")
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, "Expected rules must be a list of rule objects"
+                )
 
             # Validate each rule
             for rule in rules:
                 is_valid, error_msg = self._validate_rule(rule)
                 if not is_valid:
-                    return self._action_result.set_status(phantom.APP_ERROR, f"Invalid rule: {error_msg}")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR, f"Invalid rule: {error_msg}"
+                    )
 
         except json.JSONDecodeError:
-            return self._action_result.set_status(phantom.APP_ERROR, "Invalid JSON in rules parameter")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Invalid JSON in rules parameter"
+            )
 
-        endpoint = consts.UPDATE_L7_FIREWALL_RULES.format(network_id=self._quote_path_segment(network_id))
+        endpoint = consts.UPDATE_L7_FIREWALL_RULES.format(
+            network_id=self._quote_path_segment(network_id)
+        )
         ret_val, current_response = self._connector._utils._make_rest_call(
             endpoint=endpoint,
             action_result=self._action_result,
@@ -135,7 +151,9 @@ class UpdateL7FirewallRules(BaseAction):
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
         if verified_response.get("rules") != rules:
-            return self._action_result.set_status(phantom.APP_ERROR, "Firewall rule verification failed after the update")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Firewall rule verification failed after the update"
+            )
 
         # Process response
         self._action_result.add_data({"rules_updated": True, "rules": response})
@@ -146,6 +164,11 @@ class UpdateL7FirewallRules(BaseAction):
         return self._action_result.set_status(
             phantom.APP_SUCCESS,
             consts.ACTION_SUCCESS_RESPONSE.format(
-                action=" ".join([i.capitalize() if idx > 0 else i for idx, i in enumerate(self._connector.get_action_identifier().split("_"))])
+                action=" ".join(
+                    [
+                        i.capitalize() if idx > 0 else i
+                        for idx, i in enumerate(self._connector.get_action_identifier().split("_"))
+                    ]
+                )
             ),
         )

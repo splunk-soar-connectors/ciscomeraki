@@ -70,10 +70,13 @@ class CiscoMerakiUtils:
             bool: Success/failure
         """
         if response.status_code in consts.EMPTY_RESPONSE_STATUS_CODES:
-            return action_result.set_status(phantom.APP_SUCCESS, f"Status Code: {response.status_code}. Empty response")
+            return action_result.set_status(
+                phantom.APP_SUCCESS, f"Status Code: {response.status_code}. Empty response"
+            )
 
         return action_result.set_status(
-            phantom.APP_ERROR, f"Status Code: {response.status_code}. Empty response and not in success status codes"
+            phantom.APP_ERROR,
+            f"Status Code: {response.status_code}. Empty response and not in success status codes",
         )
 
     def _process_html_response(self, response, action_result):
@@ -115,7 +118,9 @@ class CiscoMerakiUtils:
             resp_json = response.json()
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {error_message}"), None
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Unable to parse JSON response. Error: {error_message}"
+            ), None
 
         if 200 <= response.status_code < 399:
             return phantom.APP_SUCCESS, resp_json
@@ -128,7 +133,8 @@ class CiscoMerakiUtils:
             message = consts.ERROR_MESSAGE_UNAVAILABLE
 
         return action_result.set_status(
-            phantom.APP_ERROR, f"Error from server. Status Code: {response.status_code} Data from server: {message}"
+            phantom.APP_ERROR,
+            f"Error from server. Status Code: {response.status_code} Data from server: {message}",
         ), None
 
     def _make_rest_call(self, endpoint, action_result, method="get", **kwargs):
@@ -149,12 +155,16 @@ class CiscoMerakiUtils:
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Invalid method: {method}"
+            ), resp_json
 
         # Get headers from auth module
         headers = self._connector._auth.get_headers()
         if headers is None:
-            return action_result.set_status(phantom.APP_ERROR, "Failed to get authentication headers"), resp_json
+            return action_result.set_status(
+                phantom.APP_ERROR, "Failed to get authentication headers"
+            ), resp_json
         headers["User-Agent"] = "Splunk SOAR Cisco Test"  # Add User-Agent
         kwargs["headers"] = headers
         kwargs["timeout"] = consts.REQUEST_DEFAULT_TIMEOUT
@@ -166,24 +176,38 @@ class CiscoMerakiUtils:
         while retries < consts.MAX_RETRIES:
             try:
                 self._connector.debug_print(f"Making {method} request to {full_url}")
-                response = request_func(full_url, verify=self._connector.get_config().get("verify_server_cert", True), **kwargs)
+                response = request_func(
+                    full_url,
+                    verify=self._connector.get_config().get("verify_server_cert", True),
+                    **kwargs,
+                )
                 # Handle rate limiting
                 if response.status_code == 429:
-                    retry_after = int(response.headers.get("Retry-After", consts.INITIAL_RETRY_DELAY))
-                    self._connector.debug_print(f"Rate limited. Retrying after {retry_after} seconds. Retry {retries + 1}/{consts.MAX_RETRIES}")
+                    retry_after = int(
+                        response.headers.get("Retry-After", consts.INITIAL_RETRY_DELAY)
+                    )
+                    self._connector.debug_print(
+                        f"Rate limited. Retrying after {retry_after} seconds. Retry {retries + 1}/{consts.MAX_RETRIES}"
+                    )
                     time.sleep(retry_after)
                     retries += 1
                     continue
                 if response.status_code == 401:
-                    return action_result.set_status(phantom.APP_ERROR, "API key invalid or expired"), resp_json
+                    return action_result.set_status(
+                        phantom.APP_ERROR, "API key invalid or expired"
+                    ), resp_json
 
                 return self._process_response(response, action_result)
 
             except requests.exceptions.RequestException as e:
                 error_message = self._get_error_message_from_exception(e)
-                return action_result.set_status(phantom.APP_ERROR, f"Error connecting to server. Details: {error_message}"), resp_json
+                return action_result.set_status(
+                    phantom.APP_ERROR, f"Error connecting to server. Details: {error_message}"
+                ), resp_json
 
-        return action_result.set_status(phantom.APP_ERROR, "Max retries exceeded for rate limiting"), resp_json
+        return action_result.set_status(
+            phantom.APP_ERROR, "Max retries exceeded for rate limiting"
+        ), resp_json
 
     def _process_response(self, response, action_result):
         """Process API response.
@@ -197,12 +221,16 @@ class CiscoMerakiUtils:
         """
         if not response.ok:
             if response.text:
-                json_error_text = json.loads(response.text) if isinstance(response.text, str) else response.text
+                json_error_text = (
+                    json.loads(response.text) if isinstance(response.text, str) else response.text
+                )
                 return action_result.set_status(
                     phantom.APP_ERROR,
                     f"Status Code: {response.status_code}. Error: {json_error_text.get('error') if json_error_text.get('error', None) else response.text}",
                 ), None
-            return action_result.set_status(phantom.APP_ERROR, f"Status Code: {response.status_code}. Error: {response.text}"), None
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Status Code: {response.status_code}. Error: {response.text}"
+            ), None
 
         if not response.text:
             return self._process_empty_response(response, action_result), None
@@ -287,7 +315,9 @@ class CiscoMerakiUtils:
         return None
 
 
-def validate_params(params: dict[str, Any], required_params: dict[str, Any], operation: Optional[str] = None) -> dict[str, Any]:
+def validate_params(
+    params: dict[str, Any], required_params: dict[str, Any], operation: Optional[str] = None
+) -> dict[str, Any]:
     """
     Validate input parameters for actions
 
@@ -310,7 +340,10 @@ def validate_params(params: dict[str, Any], required_params: dict[str, Any], ope
             invalid_params.append(f"{param} (expected {param_type.__name__})")
 
     if missing_params:
-        return {"valid": False, "message": f"Missing required parameters: {', '.join(missing_params)}"}
+        return {
+            "valid": False,
+            "message": f"Missing required parameters: {', '.join(missing_params)}",
+        }
 
     if invalid_params:
         return {"valid": False, "message": f"Invalid parameter types: {', '.join(invalid_params)}"}

@@ -47,7 +47,9 @@ class AdaptivePolicies:
         """
         organization_id = self._param.get("organization_id")
         if not organization_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="organization_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="organization_id")
+            )
 
         return phantom.APP_SUCCESS
 
@@ -81,18 +83,29 @@ class AdaptivePolicies:
                 self._action_result.add_data(item)
 
             # Add summary
-            summary = {"total_items": len(response), "operation_type": self._operation_type, "organization_id": organization_id}
+            summary = {
+                "total_items": len(response),
+                "operation_type": self._operation_type,
+                "organization_id": organization_id,
+            }
             self._action_result.update_summary(summary)
 
             return self._action_result.set_status(
                 phantom.APP_SUCCESS,
                 consts.ACTION_SUCCESS_RESPONSE.format(
                     action=" ".join(
-                        [i.capitalize() if idx > 0 else i for idx, i in enumerate(self._connector.get_action_identifier().split("_"))]
+                        [
+                            i.capitalize() if idx > 0 else i
+                            for idx, i in enumerate(
+                                self._connector.get_action_identifier().split("_")
+                            )
+                        ]
                     )
                 ),
             )
 
         except Exception as e:
             error_message = self._connector._utils._get_error_message_from_exception(e)
-            return self._action_result.set_status(phantom.APP_ERROR, f"Error occurred: {error_message}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred: {error_message}"
+            )

@@ -45,10 +45,14 @@ class CiscoMerakiAuth:
         self._api_key = config.get("api_key")
 
         if not self._api_key:
-            return action_result.set_status(phantom.APP_ERROR, "API key not found in asset configuration")
+            return action_result.set_status(
+                phantom.APP_ERROR, "API key not found in asset configuration"
+            )
 
         # Test API key by listing organizations
-        ret_val, response = self._connector._utils._make_rest_call(consts.LIST_ORGANIZATIONS, action_result)
+        ret_val, response = self._connector._utils._make_rest_call(
+            consts.LIST_ORGANIZATIONS, action_result
+        )
 
         if phantom.is_fail(ret_val):
             return action_result.get_status()
@@ -70,5 +74,9 @@ class CiscoMerakiAuth:
             self._connector.debug_print("API key not found in asset configuration")
             return None
 
-        headers = {consts.AUTH_HEADER: self._api_key, "Content-Type": "application/json", "Accept": "application/json"}
+        headers = {
+            consts.AUTH_HEADER: self._api_key,
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        }
         return headers

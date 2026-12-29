@@ -26,7 +26,9 @@ ACTION_SUCCESS_RESPONSE = "Action {action} has been executed successfully"
 
 # Error Messages
 ERROR_INVALID_INT_PARAM = "Please provide a valid integer value in the '{key}' parameter"
-ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 ERROR_GENERAL_MESSAGE = "Status code: {0}, Data from server: {1}"
 ERROR_HTML_RESPONSE = "Error parsing html response"
 ERROR_ZERO_INT_PARAM = "Please provide a non-zero positive integer value in the '{key}' parameter"
@@ -77,7 +79,15 @@ CLIENT = "client"
 FIREWALL_RULE = "firewall_rule"
 
 # Firewall Rule Properties
-L3_RULE_REQUIRED_FIELDS = ["policy", "protocol", "srcPort", "srcCidr", "destPort", "destCidr", "comment"]
+L3_RULE_REQUIRED_FIELDS = [
+    "policy",
+    "protocol",
+    "srcPort",
+    "srcCidr",
+    "destPort",
+    "destCidr",
+    "comment",
+]
 L7_RULE_REQUIRED_FIELDS = ["policy", "type", "value"]
 
 # Parameter Validation
@@ -101,4 +111,6 @@ EMPTY_RESPONSE_STATUS_CODES = [200, 204]
 REQUEST_DEFAULT_TIMEOUT = 30
 
 # Error messages
-ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)

@@ -35,10 +35,14 @@ class RemoveDevice(BaseAction):
         serial = self._param.get("serial")
 
         if not network_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="network_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="network_id")
+            )
 
         if not serial:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="serial"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="serial")
+            )
 
         # Make REST call
         ret_val, _ = self._connector._utils._make_rest_call(
@@ -60,6 +64,11 @@ class RemoveDevice(BaseAction):
         return self._action_result.set_status(
             phantom.APP_SUCCESS,
             consts.ACTION_SUCCESS_RESPONSE.format(
-                action=" ".join([i.capitalize() if idx > 0 else i for idx, i in enumerate(self._connector.get_action_identifier().split("_"))])
+                action=" ".join(
+                    [
+                        i.capitalize() if idx > 0 else i
+                        for idx, i in enumerate(self._connector.get_action_identifier().split("_"))
+                    ]
+                )
             ),
         )

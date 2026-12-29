@@ -44,7 +44,9 @@ class BaseAction:
     def _quote_path_segment(value):
         """Validate and encode an opaque Meraki identifier as one path segment."""
         if not isinstance(value, str) or not MERAKI_PATH_IDENTIFIER.fullmatch(value):
-            raise InvalidMerakiPathIdentifier("Meraki path identifiers may contain only letters, numbers, underscores, and hyphens")
+            raise InvalidMerakiPathIdentifier(
+                "Meraki path identifiers may contain only letters, numbers, underscores, and hyphens"
+            )
         return quote(value, safe="")
 
     def set_invalid_identifier_status(self, exc):

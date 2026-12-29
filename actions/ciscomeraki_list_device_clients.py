@@ -34,7 +34,9 @@ class ListDeviceClients(BaseAction):
         # Validate required parameters
         serial = self._param.get("serial")
         if not serial:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="serial"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="serial")
+            )
 
         # Validate timespan if provided
         timespan = self._param.get("timespan")
@@ -42,9 +44,14 @@ class ListDeviceClients(BaseAction):
             try:
                 timespan = int(timespan)
                 if not 300 <= timespan <= 2592000:  # 5 minutes to 30 days
-                    return self._action_result.set_status(phantom.APP_ERROR, "Parameter 'timespan' must be between 300 and 2592000 seconds")
+                    return self._action_result.set_status(
+                        phantom.APP_ERROR,
+                        "Parameter 'timespan' must be between 300 and 2592000 seconds",
+                    )
             except ValueError:
-                return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_INVALID_INT_PARAM.format(key="timespan"))
+                return self._action_result.set_status(
+                    phantom.APP_ERROR, consts.ERROR_INVALID_INT_PARAM.format(key="timespan")
+                )
 
         # Prepare parameters
         params = {}
@@ -72,6 +79,11 @@ class ListDeviceClients(BaseAction):
         return self._action_result.set_status(
             phantom.APP_SUCCESS,
             consts.ACTION_SUCCESS_RESPONSE.format(
-                action=" ".join([i.capitalize() if idx > 0 else i for idx, i in enumerate(self._connector.get_action_identifier().split("_"))])
+                action=" ".join(
+                    [
+                        i.capitalize() if idx > 0 else i
+                        for idx, i in enumerate(self._connector.get_action_identifier().split("_"))
+                    ]
+                )
             ),
         )

@@ -28,8 +28,14 @@ MAC = "00:11:22:aa:bb:cc"
 
 class ActionResultsTests(unittest.TestCase):
     def action(self, name, class_name, params, responses):
-        phantom = SimpleNamespace(APP_SUCCESS=True, APP_ERROR=False, is_fail=lambda status: not status)
-        modules = {"phantom": SimpleNamespace(app=phantom), "phantom.app": phantom, "actions": SimpleNamespace(BaseAction=object)}
+        phantom = SimpleNamespace(
+            APP_SUCCESS=True, APP_ERROR=False, is_fail=lambda status: not status
+        )
+        modules = {
+            "phantom": SimpleNamespace(app=phantom),
+            "phantom.app": phantom,
+            "actions": SimpleNamespace(BaseAction=object),
+        }
         with patch.dict(sys.modules, modules):
             action = runpy.run_path(str(ACTIONS / f"ciscomeraki_{name}.py"))[class_name]()
         action._param = params
@@ -46,7 +52,13 @@ class ActionResultsTests(unittest.TestCase):
         action = self.action(
             "update_device",
             "UpdateDevice",
-            {"network_id": NETWORK, "serial": SERIAL, "name": "renamed", "tags": "a, b", "mac": MAC.upper()},
+            {
+                "network_id": NETWORK,
+                "serial": SERIAL,
+                "name": "renamed",
+                "tags": "a, b",
+                "mac": MAC.upper(),
+            },
             [(True, {"networkId": NETWORK, "mac": MAC}), (True, updated)],
         )
 
@@ -54,7 +66,9 @@ class ActionResultsTests(unittest.TestCase):
         self.assertEqual(
             action._connector._utils._make_rest_call.call_args_list,
             [
-                call(endpoint=f"/devices/{SERIAL}", action_result=action._action_result, method="get"),
+                call(
+                    endpoint=f"/devices/{SERIAL}", action_result=action._action_result, method="get"
+                ),
                 call(
                     endpoint=f"/devices/{SERIAL}",
                     action_result=action._action_result,
@@ -64,10 +78,16 @@ class ActionResultsTests(unittest.TestCase):
             ],
         )
         action._action_result.add_data.assert_called_once_with(updated)
-        action._action_result.update_summary.assert_called_once_with({"device_updated": True, "serial": SERIAL})
+        action._action_result.update_summary.assert_called_once_with(
+            {"device_updated": True, "serial": SERIAL}
+        )
 
     def test_update_skips_write_when_network_or_mac_does_not_match(self):
-        for device in ({"networkId": "L_other", "mac": MAC}, {}, {"networkId": NETWORK, "mac": "11:22:33:44:55:66"}):
+        for device in (
+            {"networkId": "L_other", "mac": MAC},
+            {},
+            {"networkId": NETWORK, "mac": "11:22:33:44:55:66"},
+        ):
             with self.subTest(device=device):
                 action = self.action(
                     "update_device",
@@ -81,13 +101,23 @@ class ActionResultsTests(unittest.TestCase):
                 )
 
     def test_remove_posts_serial_and_accepts_empty_response(self):
-        action = self.action("remove_device", "RemoveDevice", {"network_id": NETWORK, "serial": SERIAL}, [(True, None)])
+        action = self.action(
+            "remove_device",
+            "RemoveDevice",
+            {"network_id": NETWORK, "serial": SERIAL},
+            [(True, None)],
+        )
 
         self.assertTrue(action.execute())
         action._connector._utils._make_rest_call.assert_called_once_with(
-            endpoint=f"/networks/{NETWORK}/devices/remove", action_result=action._action_result, method="post", json={"serial": SERIAL}
+            endpoint=f"/networks/{NETWORK}/devices/remove",
+            action_result=action._action_result,
+            method="post",
+            json={"serial": SERIAL},
         )
-        action._action_result.add_data.assert_called_once_with({"network_id": NETWORK, "serial": SERIAL, "removed": True})
+        action._action_result.add_data.assert_called_once_with(
+            {"network_id": NETWORK, "serial": SERIAL, "removed": True}
+        )
 
     def test_adaptive_settings_preserves_object_and_legacy_list(self):
         for response, rows in (
@@ -95,11 +125,20 @@ class ActionResultsTests(unittest.TestCase):
             ([{"id": "1"}, {"id": "2"}], [{"id": "1"}, {"id": "2"}]),
         ):
             with self.subTest(response=response):
-                action = self.action("list_adaptive_policy_settings", "ListAdaptivePolicySettings", {"organization_id": "1"}, [(True, response)])
+                action = self.action(
+                    "list_adaptive_policy_settings",
+                    "ListAdaptivePolicySettings",
+                    {"organization_id": "1"},
+                    [(True, response)],
+                )
 
                 self.assertTrue(action.execute())
-                self.assertEqual(action._action_result.add_data.call_args_list, [call(row) for row in rows])
-                action._action_result.update_summary.assert_called_once_with({"total_settings": len(rows)})
+                self.assertEqual(
+                    action._action_result.add_data.call_args_list, [call(row) for row in rows]
+                )
+                action._action_result.update_summary.assert_called_once_with(
+                    {"total_settings": len(rows)}
+                )
 
     def test_firewall_lists_count_rules_instead_of_envelope_fields(self):
         for layer in (3, 7):
@@ -113,5 +152,10 @@ class ActionResultsTests(unittest.TestCase):
                     )
 
                     self.assertTrue(action.execute())
-                    self.assertEqual(action._action_result.add_data.call_args_list, [call(rule) for rule in rules])
-                    action._action_result.update_summary.assert_called_once_with({"total_rules": len(rules)})
+                    self.assertEqual(
+                        action._action_result.add_data.call_args_list,
+                        [call(rule) for rule in rules],
+                    )
+                    action._action_result.update_summary.assert_called_once_with(
+                        {"total_rules": len(rules)}
+                    )

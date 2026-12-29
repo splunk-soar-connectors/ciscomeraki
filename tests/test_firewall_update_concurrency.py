@@ -23,13 +23,20 @@ ROOT = Path(__file__).resolve().parents[1]
 def _execute_source(filename):
     source = (ROOT / "actions" / filename).read_text()
     tree = ast.parse(source)
-    function = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef) and node.name == "execute")
+    function = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef) and node.name == "execute"
+    )
     return ast.get_source_segment(source, function)
 
 
 class FirewallUpdateConcurrencyTests(unittest.TestCase):
     def test_both_update_actions_compare_and_verify_rule_lists(self):
-        for filename in ("ciscomeraki_update_l3_firewall_rules.py", "ciscomeraki_update_l7_firewall_rules.py"):
+        for filename in (
+            "ciscomeraki_update_l3_firewall_rules.py",
+            "ciscomeraki_update_l7_firewall_rules.py",
+        ):
             with self.subTest(filename=filename):
                 source = _execute_source(filename)
                 self.assertIn('self._param.get("expected_rules")', source)

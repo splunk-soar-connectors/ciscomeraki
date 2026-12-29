@@ -31,7 +31,9 @@ class ListOrgLicenseStates(BaseAction):
         """
         organization_id = self._param.get("organization_id")
         if not organization_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="organization_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="organization_id")
+            )
 
         return phantom.APP_SUCCESS
 
@@ -53,7 +55,11 @@ class ListOrgLicenseStates(BaseAction):
         try:
             # Make REST call
             ret_val, response = self._connector._utils._make_rest_call(
-                consts.ORG_LICENSE_STATE.format(organization_id=self._quote_path_segment(organization_id)), self._action_result, "get"
+                consts.ORG_LICENSE_STATE.format(
+                    organization_id=self._quote_path_segment(organization_id)
+                ),
+                self._action_result,
+                "get",
             )
 
             if phantom.is_fail(ret_val):
@@ -74,11 +80,18 @@ class ListOrgLicenseStates(BaseAction):
                 phantom.APP_SUCCESS,
                 consts.ACTION_SUCCESS_RESPONSE.format(
                     action=" ".join(
-                        [i.capitalize() if idx > 0 else i for idx, i in enumerate(self._connector.get_action_identifier().split("_"))]
+                        [
+                            i.capitalize() if idx > 0 else i
+                            for idx, i in enumerate(
+                                self._connector.get_action_identifier().split("_")
+                            )
+                        ]
                     )
                 ),
             )
 
         except Exception as e:
             error_message = self._connector._utils._get_error_message_from_exception(e)
-            return self._action_result.set_status(phantom.APP_ERROR, f"Error occurred: {error_message}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred: {error_message}"
+            )

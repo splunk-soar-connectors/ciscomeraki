@@ -33,7 +33,8 @@ class SearchDevices(BaseAction):
         search_params = ["organization_id", "mac", "serial", "model", "tags"]
         if not any(self._param.get(param) for param in search_params):
             return self._action_result.set_status(
-                phantom.APP_ERROR, "At least one search parameter (organization_id, mac, serial, model, or tags) must be provided"
+                phantom.APP_ERROR,
+                "At least one search parameter (organization_id, mac, serial, model, or tags) must be provided",
             )
 
         return phantom.APP_SUCCESS
@@ -54,7 +55,9 @@ class SearchDevices(BaseAction):
         for param in ["organization_id", "mac", "serial", "model", "tags"]:
             if self._param.get(param):
                 if param == "tags":
-                    tag_list = [value.strip() for value in self._param[param].split(",") if value.strip()]
+                    tag_list = [
+                        value.strip() for value in self._param[param].split(",") if value.strip()
+                    ]
                     if tag_list:  # Only add if there are actual tags
                         params["tags[]"] = tag_list
                 else:
@@ -62,7 +65,9 @@ class SearchDevices(BaseAction):
         try:
             # Make REST call
             ret_val, response = self._connector._utils._make_rest_call(
-                consts.SEARCH_DEVICES.format(organization_id=self._quote_path_segment(self._param["organization_id"])),
+                consts.SEARCH_DEVICES.format(
+                    organization_id=self._quote_path_segment(self._param["organization_id"])
+                ),
                 method="get",
                 action_result=self._action_result,
                 params=params,
@@ -76,18 +81,28 @@ class SearchDevices(BaseAction):
                 self._action_result.add_data(device)
 
             # Add summary
-            summary = {"total_devices_found": len(response), "search_criteria": ", ".join(f"{k}: {v}" for k, v in params.items())}
+            summary = {
+                "total_devices_found": len(response),
+                "search_criteria": ", ".join(f"{k}: {v}" for k, v in params.items()),
+            }
             self._action_result.update_summary(summary)
 
             return self._action_result.set_status(
                 phantom.APP_SUCCESS,
                 consts.ACTION_SUCCESS_RESPONSE.format(
                     action=" ".join(
-                        [i.capitalize() if idx > 0 else i for idx, i in enumerate(self._connector.get_action_identifier().split("_"))]
+                        [
+                            i.capitalize() if idx > 0 else i
+                            for idx, i in enumerate(
+                                self._connector.get_action_identifier().split("_")
+                            )
+                        ]
                     )
                 ),
             )
 
         except Exception as e:
             error_message = self._connector._utils._get_error_message_from_exception(e)
-            return self._action_result.set_status(phantom.APP_ERROR, f"Error occurred: {error_message}")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred: {error_message}"
+            )

@@ -37,10 +37,14 @@ class ClaimDevice(BaseAction):
         serials = self._param.get("serials")
 
         if not organization_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="organization_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="organization_id")
+            )
 
         if not serials:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="serials"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="serials")
+            )
 
         # Convert serials string to list if needed
         if isinstance(serials, str):
@@ -52,7 +56,9 @@ class ClaimDevice(BaseAction):
 
         # Make REST call
         ret_val, response = self._connector._utils._make_rest_call(
-            endpoint=consts.CLAIM_DEVICES.format(organization_id=self._quote_path_segment(organization_id)),
+            endpoint=consts.CLAIM_DEVICES.format(
+                organization_id=self._quote_path_segment(organization_id)
+            ),
             action_result=self._action_result,
             method="post",
             json={"serials": serials},
@@ -62,7 +68,9 @@ class ClaimDevice(BaseAction):
             return self._action_result.get_status()
 
         # Process response
-        self._action_result.add_data({"organization_id": organization_id, "serials": serials, "claimed": True})
+        self._action_result.add_data(
+            {"organization_id": organization_id, "serials": serials, "claimed": True}
+        )
 
         summary = {"total_devices_claimed": len(serials)}
         self._action_result.update_summary(summary)
@@ -70,6 +78,11 @@ class ClaimDevice(BaseAction):
         return self._action_result.set_status(
             phantom.APP_SUCCESS,
             consts.ACTION_SUCCESS_RESPONSE.format(
-                action=" ".join([i.capitalize() if idx > 0 else i for idx, i in enumerate(self._connector.get_action_identifier().split("_"))])
+                action=" ".join(
+                    [
+                        i.capitalize() if idx > 0 else i
+                        for idx, i in enumerate(self._connector.get_action_identifier().split("_"))
+                    ]
+                )
             ),
         )

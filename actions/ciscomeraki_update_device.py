@@ -35,19 +35,27 @@ class UpdateDevice(BaseAction):
         serial = self._param.get("serial")
 
         if not network_id:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="network_id"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="network_id")
+            )
 
         if not serial:
-            return self._action_result.set_status(phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="serial"))
+            return self._action_result.set_status(
+                phantom.APP_ERROR, consts.ERROR_REQUIRED_PARAM.format(key="serial")
+            )
 
         # Prepare update data
         update_data = {}
         if self._param.get("name"):
             update_data["name"] = self._param["name"]
         if self._param.get("tags"):
-            update_data["tags"] = [value.strip() for value in self._param["tags"].split(",") if value.strip()]
+            update_data["tags"] = [
+                value.strip() for value in self._param["tags"].split(",") if value.strip()
+            ]
         if not update_data:
-            return self._action_result.set_status(phantom.APP_ERROR, "Specify a device name or tags to update")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Specify a device name or tags to update"
+            )
 
         # The Dashboard update endpoint is global to the serial, so verify the requested network first.
         endpoint = consts.UPDATE_DEVICE.format(serial=self._quote_path_segment(serial))
@@ -60,11 +68,16 @@ class UpdateDevice(BaseAction):
             return self._action_result.get_status()
 
         if not isinstance(device, dict) or device.get("networkId") != network_id:
-            return self._action_result.set_status(phantom.APP_ERROR, "Device does not belong to the specified network")
+            return self._action_result.set_status(
+                phantom.APP_ERROR, "Device does not belong to the specified network"
+            )
 
         mac = self._param.get("mac")
         if mac and mac.casefold() != str(device.get("mac", "")).casefold():
-            return self._action_result.set_status(phantom.APP_ERROR, "The Dashboard API does not support changing a device MAC address")
+            return self._action_result.set_status(
+                phantom.APP_ERROR,
+                "The Dashboard API does not support changing a device MAC address",
+            )
 
         ret_val, response = self._connector._utils._make_rest_call(
             endpoint=endpoint,
@@ -85,6 +98,11 @@ class UpdateDevice(BaseAction):
         return self._action_result.set_status(
             phantom.APP_SUCCESS,
             consts.ACTION_SUCCESS_RESPONSE.format(
-                action=" ".join([i.capitalize() if idx > 0 else i for idx, i in enumerate(self._connector.get_action_identifier().split("_"))])
+                action=" ".join(
+                    [
+                        i.capitalize() if idx > 0 else i
+                        for idx, i in enumerate(self._connector.get_action_identifier().split("_"))
+                    ]
+                )
             ),
         )
