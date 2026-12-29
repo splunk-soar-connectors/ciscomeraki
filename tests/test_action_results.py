@@ -19,7 +19,6 @@ from types import SimpleNamespace
 from unittest.mock import Mock, call, patch
 from urllib.parse import quote
 
-
 ACTIONS = Path(__file__).resolve().parents[1] / "actions"
 NETWORK = "L_fixture"
 SERIAL = "AAAA-BBBB-CCCC"

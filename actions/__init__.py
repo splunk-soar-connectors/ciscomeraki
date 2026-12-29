@@ -19,7 +19,6 @@ from urllib.parse import quote
 import phantom.app as phantom
 from phantom.action_result import ActionResult
 
-
 MERAKI_PATH_IDENTIFIER = re.compile(r"[A-Za-z0-9_-]+")
 
 
