@@ -8,11 +8,11 @@
     "product_version_regex": ".*",
     "publisher": "Splunk",
     "license": "Copyright (c) 2025-2026 Splunk Inc.",
-    "app_version": "2.0.1",
+    "app_version": "2.0.2",
     "latest_tested_versions": [
         "Version X.Y.Z, Month Year"
     ],
-    "utctime_updated": "2026-12-09T19:41:48.081734Z",
+    "utctime_updated": "2026-12-30T08:25:07.864637Z",
     "package_name": "phantom_ciscomeraki",
     "main_module": "ciscomeraki_connector.py",
     "min_phantom_version": "7.0.0",
