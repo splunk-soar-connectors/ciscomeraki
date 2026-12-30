@@ -15,10 +15,10 @@
     "utctime_updated": "2026-12-09T19:41:48.081734Z",
     "package_name": "phantom_ciscomeraki",
     "main_module": "ciscomeraki_connector.py",
-    "min_phantom_version": "6.3.0",
+    "min_phantom_version": "7.0.0",
     "logo": "logo_ciscomeraki.svg",
     "logo_dark": "logo_ciscomeraki_dark.svg",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "fips_compliant": true,
     "app_wizard_version": "1.0.0",
     "configuration": {
@@ -2308,9 +2308,6 @@
         }
     ],
     "pip_dependencies": {
-        "wheel": []
-    },
-    "pip39_dependencies": {
         "wheel": []
     },
     "pip313_dependencies": {
