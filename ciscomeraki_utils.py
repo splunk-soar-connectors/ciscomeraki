@@ -256,7 +256,7 @@ class CiscoMerakiUtils:
             tuple: Status (bool), aggregated results (list)
         """
         items = []
-        next_url = None
+        _next_url = None
 
         # Set up pagination parameters
         params = kwargs.get("params", {})
