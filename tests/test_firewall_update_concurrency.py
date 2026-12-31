@@ -51,7 +51,7 @@ class FirewallUpdateConcurrencyTests(unittest.TestCase):
         actions = {action["identifier"]: action for action in manifest["actions"]}
         for identifier in ("update_l3_firewall_rules", "update_l7_firewall_rules"):
             parameter = actions[identifier]["parameters"]["expected_rules"]
-            self.assertTrue(parameter["required"])
+            assert parameter["required"]
 
 
 if __name__ == "__main__":

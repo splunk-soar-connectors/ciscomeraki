@@ -61,7 +61,7 @@ class ActionResultsTests(unittest.TestCase):
             [(True, {"networkId": NETWORK, "mac": MAC}), (True, updated)],
         )
 
-        self.assertTrue(action.execute())
+        assert action.execute()
         self.assertEqual(
             action._connector._utils._make_rest_call.call_args_list,
             [
@@ -94,7 +94,7 @@ class ActionResultsTests(unittest.TestCase):
                     {"network_id": NETWORK, "serial": SERIAL, "name": "renamed", "mac": MAC},
                     [(True, device)],
                 )
-                self.assertFalse(action.execute())
+                assert not (action.execute())
                 action._connector._utils._make_rest_call.assert_called_once_with(
                     endpoint=f"/devices/{SERIAL}", action_result=action._action_result, method="get"
                 )
@@ -107,7 +107,7 @@ class ActionResultsTests(unittest.TestCase):
             [(True, None)],
         )
 
-        self.assertTrue(action.execute())
+        assert action.execute()
         action._connector._utils._make_rest_call.assert_called_once_with(
             endpoint=f"/networks/{NETWORK}/devices/remove",
             action_result=action._action_result,
@@ -131,7 +131,7 @@ class ActionResultsTests(unittest.TestCase):
                     [(True, response)],
                 )
 
-                self.assertTrue(action.execute())
+                assert action.execute()
                 self.assertEqual(
                     action._action_result.add_data.call_args_list, [call(row) for row in rows]
                 )
@@ -150,7 +150,7 @@ class ActionResultsTests(unittest.TestCase):
                         [(True, {"rules": rules, "metadata": {}})],
                     )
 
-                    self.assertTrue(action.execute())
+                    assert action.execute()
                     self.assertEqual(
                         action._action_result.add_data.call_args_list,
                         [call(rule) for rule in rules],
