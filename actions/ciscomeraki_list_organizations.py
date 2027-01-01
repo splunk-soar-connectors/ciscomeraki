@@ -1,5 +1,5 @@
 #!/usr/bin/python
-# File: ciscomeraki_list_organizations.py
+# This source file is ciscomeraki_list_organizations.py.
 #
 # Copyright (c) 2025-2026 Splunk Inc.
 #

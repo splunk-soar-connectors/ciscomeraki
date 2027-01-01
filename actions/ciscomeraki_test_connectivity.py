@@ -1,5 +1,5 @@
 #!/usr/bin/python
-# File: ciscomeraki_test_connectivity.py
+# This source file is ciscomeraki_test_connectivity.py.
 #
 # Copyright (c) 2025-2026 Splunk Inc.
 #
@@ -30,12 +30,9 @@ class TestConnectivity(BaseAction):
             bool: Success/failure
         """
         self._connector.save_progress(consts.TEST_CONNECTIVITY_START_MSG.format("Cisco Meraki"))
-        # self._action_result = self._connector.add_action_result(ActionResult(dict()))
 
         # Make a REST call to /organizations to verify API access
-        # ret_val, response = self._connector._utils._make_rest_call(LIST_ORGANIZATIONS, "get")
         ret_val = self._connector._auth.validate_credentials(self._action_result)
-        # ret_val, response = self._connector._utils._make_rest_call(LIST_ORGANIZATIONS, self._action_result, method="get")
         if phantom.is_fail(ret_val):
             self._connector.save_progress(consts.ERROR_TEST_CONNECTIVITY)
             return self._action_result.get_status()

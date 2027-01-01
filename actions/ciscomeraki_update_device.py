@@ -1,4 +1,4 @@
-# File: ciscomeraki_update_device.py
+# This source file is ciscomeraki_update_device.py.
 #
 # Copyright (c) 2025-2026 Splunk Inc.
 #

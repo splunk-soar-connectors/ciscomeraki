@@ -1,5 +1,5 @@
 #!/usr/bin/python
-# File: ciscomeraki_list_device_clients.py
+# This source file is ciscomeraki_list_device_clients.py.
 #
 # Copyright (c) 2025-2026 Splunk Inc.
 #

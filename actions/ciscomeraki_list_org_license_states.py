@@ -1,5 +1,5 @@
 #!/usr/bin/python
-# File: ciscomeraki_list_org_license_states.py
+# This source file is ciscomeraki_list_org_license_states.py.
 #
 # Copyright (c) 2025-2026 Splunk Inc.
 #
@@ -43,8 +43,6 @@ class ListOrgLicenseStates(BaseAction):
         Returns:
             bool: Success/failure
         """
-        # self._param = self._connector.get_current_param()
-        # self._action_result = self._connector.add_action_result(ActionResult(dict(self._param)))
 
         # Validate parameters
         if phantom.is_fail(self._validate_params()):

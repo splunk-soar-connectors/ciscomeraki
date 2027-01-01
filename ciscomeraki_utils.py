@@ -1,5 +1,5 @@
 #!/usr/bin/python
-# File: ciscomeraki_utils.py
+# This source file is ciscomeraki_utils.py.
 #
 # Copyright (c) 2025-2026 Splunk Inc.
 #
@@ -263,12 +263,6 @@ class CiscoMerakiUtils:
         params["perPage"] = min(limit, consts.MAX_PAGE_SIZE) if limit else consts.MAX_PAGE_SIZE
         kwargs["params"] = params
 
-        # while True:
-        # if next_url:
-        #     # Get base_url from config
-        #     base_url = self._connector.get_config().get('base_url', '').rstrip('/')
-        #     endpoint = next_url.replace(f"{base_url}{consts.API_PATH}", '')
-
         ret_val, response = self._make_rest_call(endpoint, action_result, **kwargs)
 
         if phantom.is_fail(ret_val):
@@ -278,19 +272,6 @@ class CiscoMerakiUtils:
             return phantom.APP_ERROR, "Unexpected response format from server"
 
         items.extend(response)
-
-        # if limit and len(items) >= limit:
-        #     items = items[:limit]
-        #     break
-
-        # # Check for more pages using Link header
-        # link_header = response.headers.get('Link', '')
-        # if 'rel="next"' not in link_header:
-        #     break
-
-        # next_url = self._parse_link_header(link_header)
-        # if not next_url:
-        #     break
 
         return phantom.APP_SUCCESS, items
 

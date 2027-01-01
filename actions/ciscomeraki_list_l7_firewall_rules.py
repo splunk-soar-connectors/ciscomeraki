@@ -1,4 +1,4 @@
-# File: ciscomeraki_list_l7_firewall_rules.py
+# This source file is ciscomeraki_list_l7_firewall_rules.py.
 #
 # Copyright (c) 2025-2026 Splunk Inc.
 #

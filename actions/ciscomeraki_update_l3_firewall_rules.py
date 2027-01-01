@@ -1,5 +1,5 @@
 #!/usr/bin/python
-# File: ciscomeraki_update_l3_firewall_rules.py
+# This source file is ciscomeraki_update_l3_firewall_rules.py.
 #
 # Copyright (c) 2025-2026 Splunk Inc.
 #

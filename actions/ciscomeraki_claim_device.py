@@ -1,4 +1,4 @@
-# File: ciscomeraki_claim_device.py
+# This source file is ciscomeraki_claim_device.py.
 #
 # Copyright (c) 2025-2026 Splunk Inc.
 #
