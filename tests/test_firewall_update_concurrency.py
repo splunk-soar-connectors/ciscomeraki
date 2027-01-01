@@ -38,13 +38,13 @@ class FirewallUpdateConcurrencyTests(unittest.TestCase):
         ):
             with self.subTest(filename=filename):
                 source = _execute_source(filename)
-                self.assertIn('self._param.get("expected_rules")', source)
-                self.assertIn('method="get"', source)
-                self.assertIn('method="put"', source)
-                self.assertIn('current_response.get("rules") != expected_rules', source)
-                self.assertIn('verified_response.get("rules") != rules', source)
-                self.assertLess(source.index("current_response"), source.index('method="put"'))
-                self.assertGreater(source.rindex("verified_response"), source.index('method="put"'))
+                assert 'self._param.get("expected_rules")' in source
+                assert 'method="get"' in source
+                assert 'method="put"' in source
+                assert 'current_response.get("rules") != expected_rules' in source
+                assert 'verified_response.get("rules") != rules' in source
+                assert source.index("current_response") < source.index('method="put"')
+                assert source.rindex("verified_response") > source.index('method="put"')
 
     def test_expected_baseline_is_required_in_the_manifest(self):
         manifest = json.loads((ROOT / "ciscomeraki.json").read_text())

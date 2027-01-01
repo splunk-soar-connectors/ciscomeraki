@@ -62,20 +62,15 @@ class ActionResultsTests(unittest.TestCase):
         )
 
         assert action.execute()
-        self.assertEqual(
-            action._connector._utils._make_rest_call.call_args_list,
-            [
-                call(
-                    endpoint=f"/devices/{SERIAL}", action_result=action._action_result, method="get"
-                ),
-                call(
-                    endpoint=f"/devices/{SERIAL}",
-                    action_result=action._action_result,
-                    method="put",
-                    json={"name": "renamed", "tags": ["a", "b"]},
-                ),
-            ],
-        )
+        assert action._connector._utils._make_rest_call.call_args_list == [
+            call(endpoint=f"/devices/{SERIAL}", action_result=action._action_result, method="get"),
+            call(
+                endpoint=f"/devices/{SERIAL}",
+                action_result=action._action_result,
+                method="put",
+                json={"name": "renamed", "tags": ["a", "b"]},
+            ),
+        ]
         action._action_result.add_data.assert_called_once_with(updated)
         action._action_result.update_summary.assert_called_once_with(
             {"device_updated": True, "serial": SERIAL}
@@ -94,7 +89,7 @@ class ActionResultsTests(unittest.TestCase):
                     {"network_id": NETWORK, "serial": SERIAL, "name": "renamed", "mac": MAC},
                     [(True, device)],
                 )
-                assert not (action.execute())
+                assert not action.execute()
                 action._connector._utils._make_rest_call.assert_called_once_with(
                     endpoint=f"/devices/{SERIAL}", action_result=action._action_result, method="get"
                 )
@@ -132,9 +127,7 @@ class ActionResultsTests(unittest.TestCase):
                 )
 
                 assert action.execute()
-                self.assertEqual(
-                    action._action_result.add_data.call_args_list, [call(row) for row in rows]
-                )
+                assert action._action_result.add_data.call_args_list == [call(row) for row in rows]
                 action._action_result.update_summary.assert_called_once_with(
                     {"total_settings": len(rows)}
                 )
@@ -151,10 +144,9 @@ class ActionResultsTests(unittest.TestCase):
                     )
 
                     assert action.execute()
-                    self.assertEqual(
-                        action._action_result.add_data.call_args_list,
-                        [call(rule) for rule in rules],
-                    )
+                    assert action._action_result.add_data.call_args_list == [
+                        call(rule) for rule in rules
+                    ]
                     action._action_result.update_summary.assert_called_once_with(
                         {"total_rules": len(rules)}
                     )
